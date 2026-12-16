@@ -7,14 +7,14 @@ const socials = [
     href: "https://www.avito.ru/brands/32898c0ba273799ce43b44d5091ac583",
     hint: "Наши отзывы и заказы",
     accent: "emerald",
+    wordmark: true, // ← флаг: словесный логотип, контейнер шире
     icon: (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="w-full h-full">
-        <circle cx="7" cy="7" r="2.1" />
-        <circle cx="17" cy="7" r="2.1" />
-        <circle cx="7" cy="17" r="2.1" />
-        <circle cx="17" cy="17" r="2.1" />
-        <circle cx="12" cy="12" r="2.1" />
-      </svg>
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/a/a1/Avito_logo.svg"
+        alt="Авито"
+        className="w-full h-full object-contain"
+        loading="lazy"
+      />
     ),
   },
   {
@@ -189,15 +189,21 @@ export default function Contacts() {
                   ${a.hoverRing} ${a.hoverShadow}
                 `}
               >
+                {/* Контейнер иконки: для словесного логотипа — шире */}
                 <div
                   className={`
-                    w-10 h-10 rounded-xl flex items-center justify-center
+                    ${s.wordmark ? "w-14 h-10" : "w-10 h-10"}
+                    rounded-xl flex items-center justify-center
                     ring-1 shrink-0
                     transition-all duration-300
                     ${a.iconBg}
                   `}
                 >
-                  <span className="w-4.5 h-4.5 block">{s.icon}</span>
+                  {s.wordmark ? (
+                    s.icon
+                  ) : (
+                    <span className="w-4.5 h-4.5 block">{s.icon}</span>
+                  )}
                 </div>
 
                 <div className="min-w-0 flex-1">
@@ -221,9 +227,8 @@ export default function Contacts() {
             );
           })}
 
-          {/* MAX — акцентная CTA-карточка в том же ряду */}
           <a
-            href="https://max.ru/"
+            href="https://max.ru/u/f9LHodD0cOI1-ifWDhFCmf73VqIWobUecLuEP3GpdFNp0OZhB0zDFhtExYI" 
             target="_blank"
             rel="noopener noreferrer"
             className="group relative flex items-center gap-3 p-4 rounded-2xl
@@ -238,18 +243,20 @@ export default function Contacts() {
             />
             <div className="relative w-10 h-10 rounded-xl bg-white/10 ring-1 ring-white/20 flex items-center justify-center shrink-0
               group-hover:bg-sky-500 group-hover:ring-sky-500 transition-all duration-300">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
-                <rect x="2.5" y="2.5" width="19" height="19" rx="6" />
-                <path d="M7.5 16.5V8l4.5 4 4.5-4v8.5" />
-              </svg>
+                <img
+                src="https://upload.wikimedia.org/wikipedia/commons/1/12/%D0%9B%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF_MAX.svg"
+                alt="MAX"
+                className="w-6 h-6 object-contain"
+                loading="lazy"
+              />
             </div>
             <div className="relative min-w-0 flex-1">
               <div className="text-xs uppercase tracking-[0.18em] text-sky-300 font-medium mb-0.5">
-                Быстрый старт
+                Быстрый ответ
               </div>
-              <div className="text-sm font-semibold truncate">Написать в MAX</div>
+              <div className="text-sm font-semibold truncate">Написать в Max</div>
             </div>
-            <svg
+             <svg
               viewBox="0 0 24 24"
               className="relative w-3.5 h-3.5 text-white/70 shrink-0 transition-all duration-300 group-hover:text-white group-hover:translate-x-0.5"
               fill="none"

@@ -10,6 +10,13 @@ const items = [
     title: "Тарелочка «Классика»",
     span: "sm:col-span-2 sm:row-span-2", // крупная ячейка
     ratio: "aspect-square",
+    priceFrom: "37 ₽",
+    prices: [
+      { label: "До 500 шт.", value: "45 ₽" },
+      { label: "От 500 шт.", value: "42 ₽" },
+      { label: "От 1000 шт.", value: "40 ₽" },
+      { label: "От 1500 шт.", value: "37 ₽" },
+    ],
   },
   {
     id: 2,
@@ -18,11 +25,12 @@ const items = [
     title: "Тарелочка «Фактура»",
     span: "sm:col-span-2 sm:row-span-1",
     ratio: "aspect-[2/1] sm:aspect-auto sm:h-full",
+    priceFrom: "90 ₽",
+    prices: [{ label: "Цена", value: "90 ₽ / шт" }],
   },
   // заглушки, пока не добавили фото
   { id: 3, placeholder: true, title: "Скоро", span: "sm:col-span-1" },
   { id: 4, placeholder: true, title: "Скоро", span: "sm:col-span-1" },
- 
 ];
 
 export default function Gallery() {
@@ -92,6 +100,55 @@ export default function Gallery() {
                   />
                 </div>
 
+                {/* ===== Прайс-карточка (всегда видимая, стекло) ===== */}
+                {it.prices && (
+                  <div
+                    className="absolute top-3 left-3 z-10
+                      bg-slate-900/75 backdrop-blur-md text-white
+                      ring-1 ring-white/15 rounded-2xl shadow-lg shadow-slate-900/25
+                      px-3 py-2 sm:px-4 sm:py-2.5
+                      max-w-[calc(100%-1.5rem)]
+                      transition-transform duration-300 group-hover:-translate-y-0.5"
+                  >
+                    {it.prices.length === 1 ? (
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-[10px] uppercase tracking-[0.15em] text-white/60">
+                          Цена
+                        </span>
+                        <span className="font-semibold text-sm sm:text-base whitespace-nowrap">
+                          {it.prices[0].value}
+                        </span>
+                      </div>
+                    ) : (
+                      <>
+                        <div className="flex items-baseline gap-2 mb-1.5 pb-1.5 border-b border-white/15">
+                          <span className="text-[10px] uppercase tracking-[0.15em] text-white/60">
+                            Опт
+                          </span>
+                          <span className="font-semibold text-sm sm:text-base">
+                            от {it.priceFrom}
+                          </span>
+                        </div>
+                        <div className="space-y-1">
+                          {it.prices.map((p, i) => (
+                            <div
+                              key={i}
+                              className="flex items-baseline justify-between gap-4 text-[11px] sm:text-xs"
+                            >
+                              <span className="text-white/70 whitespace-nowrap">
+                                {p.label}
+                              </span>
+                              <span className="font-semibold whitespace-nowrap">
+                                {p.value}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </>
+                    )}
+                  </div>
+                )}
+
                 {/* Затемнение + подпись при hover */}
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-slate-900/10 to-transparent
                   opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -121,6 +178,24 @@ export default function Gallery() {
             animate-[fadeIn_0.2s_ease-out]"
           onClick={() => setActive(null)}
         >
+          {/* Крестик — в правом верхнем углу экрана */}
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              setActive(null);
+            }}
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 z-[60]
+              w-11 h-11 rounded-full bg-white/10 hover:bg-white/20
+              ring-1 ring-white/25 backdrop-blur
+              text-white flex items-center justify-center
+              transition-colors"
+            aria-label="Закрыть"
+          >
+            <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+
           <div
             className="relative max-w-4xl w-full animate-[popIn_0.3s_ease-out]"
             onClick={(e) => e.stopPropagation()}
@@ -128,20 +203,33 @@ export default function Gallery() {
             <img
               src={active.src}
               alt={active.alt}
-              className="w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl"
+              className="w-full max-h-[75vh] object-contain rounded-2xl shadow-2xl"
             />
-            <div className="mt-4 flex items-center justify-between">
-              <span className="text-white/90 text-sm">{active.title}</span>
-              <button
-                onClick={() => setActive(null)}
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 ring-1 ring-white/20
-                  text-white flex items-center justify-center transition-colors"
-                aria-label="Закрыть"
-              >
-                <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                  <path d="M6 6l12 12M18 6L6 18" />
-                </svg>
-              </button>
+
+            <div className="mt-4 flex items-start justify-between gap-4">
+              <div>
+                <div className="text-white/90 text-sm sm:text-base font-medium">
+                  {active.title}
+                </div>
+                {active.prices && (
+                  <div className="mt-1.5 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-xs sm:text-sm">
+                    {active.prices.length === 1 ? (
+                      <span className="text-sky-300 font-semibold">
+                        {active.prices[0].value}
+                      </span>
+                    ) : (
+                      active.prices.map((p, i) => (
+                        <span key={i} className="text-white/70">
+                          {p.label}{" "}
+                          <span className="text-sky-300 font-semibold">
+                            {p.value}
+                          </span>
+                        </span>
+                      ))
+                    )}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>

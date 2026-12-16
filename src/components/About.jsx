@@ -19,16 +19,7 @@ function PlateChip({ label, index, variant = "light" }) {
         : "bg-white text-slate-900 ring-1 ring-slate-200/80 shadow-[0_2px_12px_-4px_rgba(15,23,42,0.06)] hover:ring-sky-300 hover:shadow-[0_12px_32px_-8px_rgba(56,189,248,0.25)]"
       }
     `}>
-      <span className={`
-        w-10 h-10 rounded-full flex items-center justify-center
-        text-sm font-semibold transition-all duration-300
-        ${variant === "dark"
-          ? "bg-white/10 text-sky-300 ring-1 ring-white/15 group-hover:bg-sky-500 group-hover:text-white group-hover:ring-sky-500"
-          : "bg-gradient-to-br from-sky-50 to-sky-100 text-sky-600 ring-1 ring-sky-200/60 group-hover:from-sky-500 group-hover:to-sky-400 group-hover:text-white group-hover:ring-sky-400"
-        }
-      `}>
-        {String(index + 1).padStart(2, "0")}
-      </span>
+      
       <span className="font-medium text-lg whitespace-nowrap">{label}</span>
     </div>
   );
