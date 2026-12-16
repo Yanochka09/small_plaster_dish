@@ -12,5 +12,5 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  // base: '/small_plaster_dish/',
+  base: '/small_plaster_dish/',
 })
