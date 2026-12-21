@@ -1,7 +1,7 @@
 const steps = [
   {
     title: "Форма",
-    desc: "Готовим форму и гипсовую смесь нужной плотности",
+    desc: "Используем качественные формы",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         <path d="M3 7l9-4 9 4-9 4-9-4z" />
@@ -12,7 +12,7 @@ const steps = [
   },
   {
     title: "Заливка",
-    desc: "Аккуратно заливаем и даём полностью застыть",
+    desc: "Подбираем гипсовую смесь нужной плотнисти",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 3c-4 4.5-6 7.5-6 10.5a6 6 0 0 0 12 0C18 10.5 16 7.5 12 3z" />

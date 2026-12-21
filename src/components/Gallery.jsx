@@ -28,7 +28,7 @@ const items = [
     priceFrom: "90 ₽",
     prices: [{ label: "Цена", value: "90 ₽ / шт" }],
   },
-  // заглушки, пока не добавили фото
+  // заглушки, пока не добавили фото — скрыты на мобильных
   { id: 3, placeholder: true, title: "Скоро", span: "sm:col-span-1" },
   { id: 4, placeholder: true, title: "Скоро", span: "sm:col-span-1" },
 ];
@@ -65,7 +65,7 @@ export default function Gallery() {
                   key={it.id}
                   className={`relative rounded-3xl overflow-hidden ring-1 ring-slate-200/70
                     bg-[linear-gradient(135deg,#f8fafc_0%,#eef2f7_100%)]
-                    flex items-center justify-center ${it.span || ""}`}
+                    hidden sm:flex items-center justify-center ${it.span || ""}`}
                 >
                   {/* dotted-паттерн */}
                   <div
