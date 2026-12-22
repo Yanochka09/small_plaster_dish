@@ -26,10 +26,21 @@ Please change the parent <Route path="${e}"> to <Route path="${e===`/`?`*`:`${e}
                          hover:bg-white/20 hover:ring-white/50\r
                          active:scale-[0.98]`,children:`Связаться`})]}),(0,j.jsxs)(`div`,{className:`mt-10 flex flex-wrap items-center gap-6 text-sm text-white/70`,children:[(0,j.jsx)(`div`,{className:`hidden sm:block w-px h-4 bg-white/20`}),(0,j.jsxs)(`a`,{href:`https://max.ru/u/f9LHodD0cOI1-ifWDhFCmf73VqIWobUecLuEP3GpdFNp0OZhB0zDFhtExYI`,target:`_blank`,rel:`noopener noreferrer`,className:`group relative flex items-center gap-2 px-3 py-1.5 -mx-3 rounded-full\r
                 transition-all duration-300 cursor-pointer\r
-                hover:bg-white/10 hover:text-white\r
-                hover:shadow-[0_0_20px_rgba(52,211,153,0.35)]\r
                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/60\r
-                active:scale-95`,children:[(0,j.jsxs)(`span`,{className:`relative flex w-2 h-2`,children:[(0,j.jsx)(`span`,{className:`absolute inline-flex w-full h-full rounded-full bg-emerald-400 opacity-75 animate-ping`}),(0,j.jsx)(`span`,{className:`relative inline-flex w-2 h-2 rounded-full bg-emerald-400 transition-transform duration-300 group-hover:scale-125`})]}),(0,j.jsx)(`span`,{className:`transition-colors duration-300 group-hover:text-emerald-300`,children:`Отвечаем в течение часа`})]})]})]})]}),(0,j.jsx)(`a`,{href:`#process`,className:`absolute bottom-6 left-1/2 -translate-x-1/2 z-10 text-white/70 hover:text-white transition-colors`,"aria-label":`Прокрутить вниз`,children:(0,j.jsx)(`svg`,{viewBox:`0 0 24 24`,className:`w-6 h-6 animate-bounce`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.8`,strokeLinecap:`round`,strokeLinejoin:`round`,children:(0,j.jsx)(`path`,{d:`M12 5v14M6 13l6 6 6-6`})})})]})}var Qn=[`Свадьба`,`День рождения`,`Творчество`,`Тренинги`,`Корпоративы`,`Снятие стресса`];function $n({label:e,index:t,variant:n=`light`}){return(0,j.jsx)(`div`,{className:`
+                active:scale-95\r
+\r
+                /* ---- мобильные: всегда «как при hover» ---- */\r
+                bg-white/10 text-white\r
+                shadow-[0_0_20px_rgba(52,211,153,0.35)]\r
+\r
+                /* ---- десктоп (sm+): сбрасываем и включаем только на hover ---- */\r
+                sm:bg-transparent sm:text-white/70 sm:shadow-none\r
+                sm:hover:bg-white/10 sm:hover:text-white\r
+                sm:hover:shadow-[0_0_20px_rgba(52,211,153,0.35)]`,children:[(0,j.jsxs)(`span`,{className:`relative flex w-2 h-2`,children:[(0,j.jsx)(`span`,{className:`absolute inline-flex w-full h-full rounded-full bg-emerald-400 opacity-75 animate-ping\r
+                  sm:animate-none sm:group-hover:animate-ping`}),(0,j.jsx)(`span`,{className:`relative inline-flex w-2 h-2 rounded-full bg-emerald-400\r
+                  scale-125 transition-transform duration-300\r
+                  sm:scale-100 sm:group-hover:scale-125`})]}),(0,j.jsx)(`span`,{className:`text-emerald-300 transition-colors duration-300\r
+                sm:text-white/70 sm:group-hover:text-emerald-300`,children:`Отвечаем в течение часа`})]})]})]})]}),(0,j.jsx)(`a`,{href:`#process`,className:`absolute bottom-6 left-1/2 -translate-x-1/2 z-10 text-white/70 hover:text-white transition-colors`,"aria-label":`Прокрутить вниз`,children:(0,j.jsx)(`svg`,{viewBox:`0 0 24 24`,className:`w-6 h-6 animate-bounce`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.8`,strokeLinecap:`round`,strokeLinejoin:`round`,children:(0,j.jsx)(`path`,{d:`M12 5v14M6 13l6 6 6-6`})})})]})}var Qn=[`Свадьба`,`День рождения`,`Творчество`,`Тренинги`,`Корпоративы`,`Снятие стресса`];function $n({label:e,index:t,variant:n=`light`}){return(0,j.jsx)(`div`,{className:`
       group shrink-0 flex items-center gap-4 px-6 py-4 rounded-full
       transition-all duration-300
       ${n===`dark`?`bg-slate-900 text-white ring-1 ring-white/10 hover:ring-sky-400/60 hover:shadow-[0_12px_32px_-8px_rgba(56,189,248,0.35)]`:`bg-white text-slate-900 ring-1 ring-slate-200/80 shadow-[0_2px_12px_-4px_rgba(15,23,42,0.06)] hover:ring-sky-300 hover:shadow-[0_12px_32px_-8px_rgba(56,189,248,0.25)]`}
