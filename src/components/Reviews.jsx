@@ -41,7 +41,7 @@ function Stars({ count = 5, className = "" }) {
 
 export default function Reviews() {
   return (
-    <section className="relative py-24 overflow-hidden bg-white">
+    <section className="relative py-16 overflow-hidden bg-white">
       {/* Фон: мягкое световое пятно */}
       <div
         aria-hidden

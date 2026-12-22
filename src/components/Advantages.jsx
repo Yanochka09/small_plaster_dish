@@ -68,7 +68,7 @@ const features = [
 
 export default function Advantages() {
   return (
-    <section className="relative py-24 overflow-hidden">
+    <section className="relative py-16 overflow-hidden">
       {/* Лёгкий фон: сетка + световое пятно */}
       <div
         aria-hidden

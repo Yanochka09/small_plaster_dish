@@ -37,7 +37,7 @@ export default function Gallery() {
   const [active, setActive] = useState(null);
 
   return (
-    <section id="gallery" className="relative py-24 overflow-hidden bg-white">
+    <section id="gallery" className="relative py-16 overflow-hidden bg-white">
       {/* Мягкое световое пятно */}
       <div
         aria-hidden

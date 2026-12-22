@@ -29,7 +29,7 @@ export default function PlateReasons() {
   const [paused, setPaused] = useState(false);
 
   return (
-    <section className="py-24 bg-white overflow-hidden">
+    <section className="py-16 bg-white overflow-hidden">
       <div className="max-w-6xl mx-auto px-6 text-center mb-16">
         <span className="inline-block text-xs uppercase tracking-[0.2em] text-sky-600 font-medium mb-4">
           Поводы

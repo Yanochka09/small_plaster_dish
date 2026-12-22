@@ -71,7 +71,7 @@ export default function Contacts() {
   }, []);
 
   return (
-    <section id="contacts" className="relative py-24 overflow-hidden">
+    <section id="contacts" className="relative py-16 overflow-hidden">
       {/* Фон: сетка + световое пятно */}
       <div
         aria-hidden

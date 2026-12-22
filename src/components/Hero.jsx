@@ -136,16 +136,31 @@ export default function Hero() {
               rel="noopener noreferrer"
               className="group relative flex items-center gap-2 px-3 py-1.5 -mx-3 rounded-full
                 transition-all duration-300 cursor-pointer
-                hover:bg-white/10 hover:text-white
-                hover:shadow-[0_0_20px_rgba(52,211,153,0.35)]
                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/60
-                active:scale-95"
+                active:scale-95
+
+                /* ---- мобильные: всегда «как при hover» ---- */
+                bg-white/10 text-white
+                shadow-[0_0_20px_rgba(52,211,153,0.35)]
+
+                /* ---- десктоп (sm+): сбрасываем и включаем только на hover ---- */
+                sm:bg-transparent sm:text-white/70 sm:shadow-none
+                sm:hover:bg-white/10 sm:hover:text-white
+                sm:hover:shadow-[0_0_20px_rgba(52,211,153,0.35)]"
             >
+              {/* точка-индикатор */}
               <span className="relative flex w-2 h-2">
-                <span className="absolute inline-flex w-full h-full rounded-full bg-emerald-400 opacity-75 animate-ping" />
-                <span className="relative inline-flex w-2 h-2 rounded-full bg-emerald-400 transition-transform duration-300 group-hover:scale-125" />
+                {/* пульсирующее кольцо: на мобильных мигает всегда, на десктопе — только при hover */}
+                <span className="absolute inline-flex w-full h-full rounded-full bg-emerald-400 opacity-75 animate-ping
+                  sm:animate-none sm:group-hover:animate-ping" />
+                <span className="relative inline-flex w-2 h-2 rounded-full bg-emerald-400
+                  scale-125 transition-transform duration-300
+                  sm:scale-100 sm:group-hover:scale-125" />
               </span>
-              <span className="transition-colors duration-300 group-hover:text-emerald-300">
+
+              {/* текст: на мобильных зелёный всегда, на десктопе — при hover */}
+              <span className="text-emerald-300 transition-colors duration-300
+                sm:text-white/70 sm:group-hover:text-emerald-300">
                 Отвечаем в течение часа
               </span>
             </a>

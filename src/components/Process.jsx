@@ -54,7 +54,7 @@ const steps = [
 
 export default function Process() {
   return (
-    <section id="process" className="relative py-24 overflow-hidden">
+    <section id="process" className="relative py-16 overflow-hidden">
       {/* Фон: сетка + мягкое световое пятно */}
       <div
         aria-hidden
