@@ -127,15 +127,29 @@ export default function Hero() {
 
           {/* Соцдоказательство */}
           <div className="mt-10 flex flex-wrap items-center gap-6 text-sm text-white/70">
-            
+
             <div className="hidden sm:block w-px h-4 bg-white/20" />
-            <div className="hidden sm:flex items-center gap-2">
+
+            <a
+              href="https://max.ru/u/f9LHodD0cOI1-ifWDhFCmf73VqIWobUecLuEP3GpdFNp0OZhB0zDFhtExYI"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative flex items-center gap-2 px-3 py-1.5 -mx-3 rounded-full
+                transition-all duration-300 cursor-pointer
+                hover:bg-white/10 hover:text-white
+                hover:shadow-[0_0_20px_rgba(52,211,153,0.35)]
+                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/60
+                active:scale-95"
+            >
               <span className="relative flex w-2 h-2">
                 <span className="absolute inline-flex w-full h-full rounded-full bg-emerald-400 opacity-75 animate-ping" />
-                <span className="relative inline-flex w-2 h-2 rounded-full bg-emerald-400" />
+                <span className="relative inline-flex w-2 h-2 rounded-full bg-emerald-400 transition-transform duration-300 group-hover:scale-125" />
               </span>
-              Отвечаем в течение часа
-            </div>
+              <span className="transition-colors duration-300 group-hover:text-emerald-300">
+                Отвечаем в течение часа
+              </span>
+            </a>
+
           </div>
         </div>
       </div>

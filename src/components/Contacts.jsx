@@ -100,7 +100,7 @@ export default function Contacts() {
           </p>
 
           {/* Бейдж «ответ за час» */}
-          <div className="mt-8 inline-flex items-center gap-3 px-4 py-2.5 rounded-full bg-slate-50 ring-1 ring-slate-200/80">
+          {/* <div className="mt-8 inline-flex items-center gap-3 px-4 py-2.5 rounded-full bg-slate-50 ring-1 ring-slate-200/80">
             <span className="relative flex w-2.5 h-2.5">
               <span className="absolute inline-flex w-full h-full rounded-full bg-emerald-400 opacity-75 animate-ping" />
               <span className="relative inline-flex w-2.5 h-2.5 rounded-full bg-emerald-500" />
@@ -108,7 +108,7 @@ export default function Contacts() {
             <span className="text-sm text-slate-700 font-medium">
               Отвечаем в течение часа
             </span>
-          </div>
+          </div> */}
         </div>
 
         {/* ===== Горизонтальный чек-лист с прокатывающейся тарелкой ===== */}

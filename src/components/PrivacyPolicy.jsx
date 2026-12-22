@@ -60,11 +60,10 @@ export default function PrivacyPolicy() {
                 <p>
                   1.3. Владелец Сайта:{" "}
                   <strong className="text-[#38454F]">
-                    [ФИО / наименование ИП или ООО]
+                    Жаркова Галина Николаевна
                   </strong>
-                  , ИНН <strong className="text-[#38454F]">[___]</strong>, адрес:{" "}
-                  <strong className="text-[#38454F]">[___]</strong>, e-mail:{" "}
-                  <strong className="text-[#38454F] break-all">[___]</strong> (далее
+                  , e-mail:{" "}
+                  <strong className="text-[#38454F] break-all">peace_quiet@mail.ru</strong> (далее
                   — Владелец).
                 </p>
                 <p>
@@ -192,8 +191,15 @@ export default function PrivacyPolicy() {
                 <p>
                   5.2. По любым вопросам, связанным с настоящей Политикой,
                   Пользователь может обратиться к Владельцу по e-mail:{" "}
-                  <strong className="text-[#38454F] break-all">[___]</strong> или по
-                  телефону: <strong className="text-[#38454F]">[___]</strong>.
+                  <strong className="text-[#38454F] break-all">peace_quiet@mail.ru</strong> или в
+                   <strong className="text-[#38454F]"> <a
+                      href="https://max.ru/u/f9LHodD0cOI1-ifWDhFCmf73VqIWobUecLuEP3GpdFNp0OZhB0zDFhtExYI"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sky-600 hover:text-sky-700 underline-offset-4 hover:underline break-words"
+                    >
+                      Мессенджер «Макс»
+                    </a></strong>.
                 </p>
               </div>
             </section>
